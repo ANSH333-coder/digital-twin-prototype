@@ -1,0 +1,45 @@
+# GramAI: AI that turns rural potential into rural prosperity
+
+Working prototype for the **Adaptics Open Innovation Hackathon**. A voice-first, English and Hindi livelihood companion for farmers, workers and rural entrepreneurs.
+
+**Live demo:** _add your deployed URL here_
+
+## What the prototype does
+
+| Pitch module | In the prototype |
+|---|---|
+| **Ask** (speak or type) | Web Speech API for voice in, speech synthesis for voice out. English and Hindi. |
+| **Market Link** | Say "20 crates of tomatoes, where can I sell?" and compare three buyers by estimated net return after transport and fees. The user chooses. |
+| **Farm Assist** | Crop problem triage with a stated confidence and a "Ask a human expert" escalation. |
+| **Skill → Work** | Pick skills, see local listings marked verified or not, plus a micro-lesson. |
+| **Micro-Biz Copilot** | Say "Sold 5 kg onions for 200 rupees" and it lands in a ledger with income, spend and profit. |
+| **Trust by design** | Every answer shows source, timestamp and confidence. Ledger stays on the device. No sign-up. |
+
+All prices, buyers and listings are **sample data**, labelled as such in the UI. Pilot targets in the pitch are hypotheses, not results.
+
+## Run locally
+
+It is one static file, no build step.
+
+```bash
+git clone <your-repo-url>
+cd gramai
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+Use Chrome or Edge for voice input. Voice needs https or localhost.
+
+## Deploy
+
+Push to GitHub, then enable **Settings → Pages → Deploy from branch → main / root**. Or drag the folder into Netlify or Vercel.
+
+## Roadmap (from the pitch)
+
+WhatsApp and IVR channels, offline cache with sync, live mandi price feeds, FPO and buyer onboarding, LLM-backed retrieval over vetted agronomy sources, and a 90-day pilot with 500 users across 3 villages.
+
+## Structure
+
+```
+index.html   the whole app (HTML, CSS, JS)
+README.md
+```
