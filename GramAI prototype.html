@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GramAI: speak, sell, learn, grow</title>
+<meta name="claude:search" content="GramAI is a voice-first, English and Hindi livelihood companion prototype for rural India. People speak or type to get crop advice, compare buyer offers with net returns, find local jobs for their skills, and keep a simple sales and expense ledger. Sample data is labelled with source, time and confidence. Resembles a farmer helpline or mandi price app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f2f6f0;--card:#fff;--ink:#17261f;--mute:#5a6b62;--g:#1f5a40;--g2:#d9ebe0;--y:#e8a317;--line:#d3ddd6;--user:#1f5a40;--userink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a15;--card:#18271f;--ink:#e8f1ea;--mute:#9db3a5;--g:#6fcf9b;--g2:#223a2d;--y:#f0b83a;--line:#2c4235;--user:#2f7a58;--userink:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a15;--card:#18271f;--ink:#e8f1ea;--mute:#9db3a5;--g:#6fcf9b;--g2:#223a2d;--y:#f0b83a;--line:#2c4235;--user:#2f7a58;--userink:#fff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Hind,system-ui,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:560px;min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{margin:0;font-size:26px;font-weight:700;color:var(--g);letter-spacing:-.3px}
+h1 small{display:block;font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0}
+.lang{display:flex;border:2px solid var(--g);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--g);padding:6px 14px;font:inherit;font-weight:600;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--g);color:var(--bg)}
+nav{display:flex;gap:6px;padding:0 16px 8px}
+nav button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 4px;font:inherit;font-weight:600;cursor:pointer}
+nav button[aria-selected=true]{background:var(--g2);border-color:var(--g);color:var(--g)}
+main{flex:1;overflow-y:auto;padding:0 16px 150px}
+.msg{max-width:92%;margin:10px 0;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere}
+.msg.u{margin-left:auto;background:var(--user);color:var(--userink);border-color:var(--user)}
+.meta{display:block;margin-top:8px;font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:6px}
+.opt{border:2px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:var(--bg)}
+.opt.best{border-color:var(--y)}
+.opt b{display:block}.opt .net{font-size:22px;font-weight:700;color:var(--g)}
+.btn,.chip{border:0;border-radius:999px;background:var(--g);color:var(--bg);font:inherit;font-weight:600;padding:8px 16px;cursor:pointer;margin:4px 6px 0 0}
+.chip{background:var(--g2);color:var(--g);border:1px solid var(--g)}
+.chip[aria-pressed=true]{background:var(--g);color:var(--bg)}
+.btn.alt{background:none;color:var(--g);border:2px solid var(--g)}
+.dock{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:linear-gradient(transparent,var(--bg) 35%);padding:20px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.dock>div{width:100%;max-width:560px;display:flex;gap:8px;align-items:center}
+.dock input{flex:1;min-width:0;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:12px 16px;font:inherit}
+.dock input:focus,button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.mic{width:64px;height:64px;flex:none;border-radius:50%;border:0;background:var(--y);color:#1b1400;font-size:28px;cursor:pointer}
+.mic.on{animation:p 1s infinite;background:#d64545;color:#fff}
+@keyframes p{50%{box-shadow:0 0 0 12px rgba(214,69,69,.25)}}
+@media(prefers-reduced-motion:reduce){.mic.on{animation:none}}
+.send{border:0;background:var(--g);color:var(--bg);border-radius:999px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+.tot{display:flex;gap:8px;margin:8px 0}.tot div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}.tot b{display:block;font-size:20px}
+.scroll{overflow-x:auto}
+.trust li{margin:8px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>GramAI<small id="tag"></small></h1>
+<div class="lang" role="group" aria-label="Language"><button id="en" aria-pressed="true">English</button><button id="hi" aria-pressed="false">हिन्दी</button></div></header>
+<nav role="tablist"><button role="tab" id="t-ask" aria-selected="true"></button><button role="tab" id="t-khata" aria-selected="false"></button><button role="tab" id="t-trust" aria-selected="false"></button></nav>
+<main>
+<section id="v-ask"><div id="chat" aria-live="polite"></div><div id="quick"></div></section>
+<section id="v-khata" hidden></section>
+<section id="v-trust" hidden></section>
+</main>
+<div class="dock" id="dock"><div>
+<button class="mic" id="mic" aria-label="Speak">🎙</button>
+<input id="inp" autocomplete="off"><button class="send" id="send"></button></div></div>
+</div>
+<script>
+const T={en:{tag:"Ask · Learn · Earn · Grow",ask:"Ask",khata:"My ledger",trust:"How it works",ph:"Type or press the mic",send:"Send",
+hello:"Namaste! Tell me what you need. Try: “I have 20 crates of tomatoes, where can I sell?”",
+q:["Sell 20 crates of tomatoes","Yellow leaves on my crop","I know tailoring, find work","Sold 5 kg onions for 200 rupees"],
+help:"I can help with four things: selling produce, crop problems, finding work from your skills, and keeping your ledger. Try one of the buttons.",
+sample:"Sample data for demo",conf:"Confidence",src:"Source",ask_exp:"Ask a human expert",
+exp:"Request noted. In a pilot, a Krishi Vigyan Kendra or partner expert would call back. Nothing was sent in this demo.",
+noMic:"Voice is not available in this browser. Please type instead.",listen:"Listening…",
+sellH:(q,c)=>`For ${q} kg of ${c}, here are your options. You decide.`,net:"Estimated net in hand",dist:"km away",trans:"transport",fee:"fees",choose:"Choose this buyer",
+chosen:(b,n)=>`Good. I noted ${b} as your buyer with about ₹${n}. Next step: call them to confirm the price before you load the truck. I saved this sale in your ledger once you confirm.`,
+conf2:"Confirm sale",saved:"Saved in your ledger.",follow:"For next season: tomato fetches more when graded and picked early. Staking and drip irrigation reduce losses. Ask me about “crop problems” anytime.",
+dis:"This sounds like a nutrient or early disease stress. Check: (1) lower leaves only or whole plant? (2) any spots or curling? (3) waterlogging? Try balanced feeding and remove badly affected leaves. Do not spray strong chemicals without advice.",
+disM:"Possible causes: nitrogen shortage, overwatering, or early blight. Cannot confirm without a photo.",
+skillQ:"Pick your skills and I will show nearby work.",jobs:"Matching work near you",verified:"Verified listing",unver:"Not yet verified",learnL:"Micro-lesson",
+led:(t,a,i)=>`Noted: ${t} ₹${a}${i?" ("+i+")":""}.`,sale:"Sale",exp2:"Expense",inc:"Income",spent:"Spent",prof:"Profit",empty:"No entries yet. Say: “Sold 5 kg onions for 200 rupees”.",clear:"Clear ledger",
+how:["Speak or type in English or Hindi. No sign-up needed.","The AI recommends, you decide. Every answer shows its source, time and confidence.","Prices, buyers and jobs in this demo are sample data, clearly labelled. A pilot would connect mandi feeds, FPOs and verified listings.","Low confidence answers offer a human expert instead of guessing.","Your ledger stays on this device. No account, no tracking.","Next: WhatsApp and IVR channels, offline cache, and SMS fallback, as in the pitch."],
+skills:{tail:"Tailoring",drive:"Driving",phone:"Phone repair",solar:"Solar wiring",tractor:"Tractor operation"}},
+hi:{tag:"पूछें · सीखें · कमाएँ · बढ़ें",ask:"पूछें",khata:"मेरा खाता",trust:"कैसे काम करता है",ph:"लिखें या माइक दबाएँ",send:"भेजें",
+hello:"नमस्ते! बताइए क्या चाहिए। जैसे: “मेरे पास 20 क्रेट टमाटर हैं, कहाँ बेचूँ?”",
+q:["20 क्रेट टमाटर बेचने हैं","फसल के पत्ते पीले हैं","मुझे सिलाई आती है, काम चाहिए","5 किलो प्याज 200 रुपये में बेचा"],
+help:"मैं चार चीज़ों में मदद करता हूँ: उपज बेचना, फसल की समस्या, हुनर से काम ढूँढना और खाता रखना। नीचे का कोई बटन दबाएँ।",
+sample:"डेमो के लिए नमूना आँकड़े",conf:"भरोसा",src:"स्रोत",ask_exp:"विशेषज्ञ से पूछें",
+exp:"आपका अनुरोध दर्ज हुआ। पायलट में कृषि विज्ञान केंद्र या साझेदार विशेषज्ञ वापस फोन करेंगे। इस डेमो में कुछ भेजा नहीं गया।",
+noMic:"इस ब्राउज़र में आवाज़ उपलब्ध नहीं है। कृपया लिखें।",listen:"सुन रहा हूँ…",
+sellH:(q,c)=>`${q} किलो ${c} के लिए ये विकल्प हैं। फ़ैसला आपका है।`,net:"हाथ में अनुमानित रकम",dist:"किमी दूर",trans:"ढुलाई",fee:"शुल्क",choose:"यह खरीदार चुनें",
+chosen:(b,n)=>`ठीक है। ${b} को खरीदार चुना, लगभग ₹${n}। अगला कदम: गाड़ी लादने से पहले उन्हें फोन करके भाव पक्का करें। पुष्टि करने पर बिक्री खाते में दर्ज होगी।`,
+conf2:"बिक्री पक्की करें",saved:"खाते में दर्ज हो गया।",follow:"अगले सीज़न के लिए: टमाटर की छँटाई और जल्दी तुड़ाई से दाम बढ़ते हैं। सहारा देने और टपक सिंचाई से नुकसान घटता है। “फसल की समस्या” कभी भी पूछें।",
+dis:"यह पोषक तत्व की कमी या शुरुआती रोग जैसा लगता है। देखें: (1) सिर्फ़ नीचे के पत्ते या पूरा पौधा? (2) धब्बे या मुड़ना? (3) पानी भरा रहता है? संतुलित खाद दें और ज़्यादा खराब पत्ते हटाएँ। सलाह के बिना तेज़ दवा न छिड़कें।",
+disM:"संभावित कारण: नाइट्रोजन की कमी, ज़्यादा पानी या शुरुआती झुलसा। फोटो के बिना पक्का नहीं कह सकते।",
+skillQ:"अपने हुनर चुनिए, मैं पास का काम दिखाता हूँ।",jobs:"आपके पास के काम",verified:"जाँचा हुआ",unver:"अभी जाँच बाकी",learnL:"छोटा पाठ",
+led:(t,a,i)=>`दर्ज: ${t} ₹${a}${i?" ("+i+")":""}।`,sale:"बिक्री",exp2:"खर्च",inc:"आमदनी",spent:"खर्च",prof:"मुनाफ़ा",empty:"अभी कोई प्रविष्टि नहीं। बोलें: “5 किलो प्याज 200 रुपये में बेचा”।",clear:"खाता साफ़ करें",
+how:["अंग्रेज़ी या हिन्दी में बोलें या लिखें। साइन-अप नहीं चाहिए।","AI सुझाव देता है, फ़ैसला आपका। हर जवाब में स्रोत, समय और भरोसा दिखता है।","इस डेमो के भाव, खरीदार और काम नमूना आँकड़े हैं और साफ़ लिखे हैं। पायलट में मंडी फ़ीड, FPO और जाँचे हुए विज्ञापन जुड़ेंगे।","कम भरोसे पर अंदाज़ा नहीं, इंसानी विशेषज्ञ का विकल्प मिलता है।","आपका खाता इसी फोन में रहता है। न खाता खुलवाना, न ट्रैकिंग।","आगे: WhatsApp, IVR, ऑफ़लाइन कैश और SMS, जैसा प्रस्तुति में है।"],
+skills:{tail:"सिलाई",drive:"ड्राइविंग",phone:"फोन मरम्मत",solar:"सोलर वायरिंग",tractor:"ट्रैक्टर चलाना"}}};
+let L="en";const $=s=>document.querySelector(s),t=()=>T[L];
+const CROPS={tomato:{n:{en:"tomatoes",hi:"टमाटर"},k:["tomato","टमाटर"],p:20},onion:{n:{en:"onions",hi:"प्याज"},k:["onion","प्याज"],p:24},potato:{n:{en:"potatoes",hi:"आलू"},k:["potato","आलू"],p:16},wheat:{n:{en:"wheat",hi:"गेहूं"},k:["wheat","गेहूं","गेहूँ"],p:26},maize:{n:{en:"maize",hi:"मक्का"},k:["maize","corn","मक्का"],p:22}};
+const BUY=[{n:{en:"Town mandi",hi:"शहर की मंडी"},f:1.10,km:38,tr:600,fee:.06},{n:{en:"Farmer group (FPO)",hi:"किसान समूह (FPO)"},f:1.0,km:12,tr:150,fee:.03},{n:{en:"Village trader",hi:"गाँव का व्यापारी"},f:.85,km:3,tr:0,fee:0}];
+const JOBS={tail:[["School uniform stitching, 2 weeks",1],["Boutique helper, nearby town",0]],drive:[["Milk van driver, morning route",1],["Taxi partner, hill road",0]],phone:[["Phone shop assistant",1],["Repair training centre",1]],solar:[["Solar pump helper, FPO project",1],["Rooftop install crew",0]],tractor:[["Harvest season operator",1],["Rental service operator",0]]};
+const LESSON={tail:"Measure twice: shoulder, chest, length. Write measurements on a card for each customer.",drive:"Before every trip: tyres, brakes, lights, fuel. Keep a trip log for earnings.",phone:"Always back up customer data before opening a phone. Quote the price first.",solar:"Never touch panel wiring in sunlight without insulated gloves. Check polarity twice.",tractor:"Check hydraulic oil and PTO guard first. Never carry passengers on the hitch."};
+let led=[];try{led=JSON.parse(localStorage.getItem("gramai-led")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("gramai-led",JSON.stringify(led))}catch(e){}};
+const now=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+function msg(cls,html,meta){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html+(meta?`<span class="meta">${meta}</span>`:"");$("#chat").appendChild(d);d.scrollIntoView({block:"end"});return d}
+const meta=(src,c)=>`${t().src}: ${src} · ${t().sample} · ${now()} · ${t().conf}: ${c}`;
+function user(x){const d=msg("u","");d.textContent=x}
+let speakOn=true;
+function say(x){try{if(!speakOn||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.replace(/<[^>]+>/g,""));u.lang=L==="hi"?"hi-IN":"en-IN";speechSynthesis.speak(u)}catch(e){}}
+function bot(html,m){msg("",html,m);say(html)}
+function intent(x){x=x.toLowerCase();
+if(/sold|bought|spent|expense|बेचा|खर्च|खरीदा|ख़रीदा/.test(x)&&/\d/.test(x))return"led";
+if(/sell|price|mandi|buyer|crate|बेच|भाव|मंडी|क्रेट/.test(x))return"sell";
+if(/leaf|leaves|yellow|spot|pest|curl|disease|पत्ते|पीले|पीला|कीड़े|रोग|धब्बे/.test(x))return"dis";
+if(/job|work|skill|learn|tailor|काम|नौकरी|सीख|सिलाई/.test(x))return"job";return"help"}
+function handle(x){x=x.trim();if(!x)return;user(x);const i=intent(x);
+if(i==="sell")sell(x);else if(i==="dis")dis();else if(i==="job")jobs(x);else if(i==="led")ledger(x);else bot(t().help)}
+function sell(x){let c="tomato";for(const k in CROPS)if(CROPS[k].k.some(w=>x.toLowerCase().includes(w)))c=k;
+const n=+(x.match(/(\d+)/)||[0,20])[1];const kg=/kg|किलो/i.test(x)?n:n*20;const cr=CROPS[c];
+const rows=BUY.map(b=>{const g=kg*cr.p*b.f,fee=g*b.fee,net=Math.round(g-fee-b.tr);return{b,net,fee:Math.round(fee)}}).sort((a,b)=>b.net-a.net);
+let h=t().sellH(kg,cr.n[L]);rows.forEach((r,i)=>{h+=`<div class="opt ${i?"":"best"}"><b>${r.b.n[L]} · ${r.b.km} ${t().dist}</b>₹${(cr.p*r.b.f).toFixed(1)}/kg · ${t().trans} ₹${r.b.tr} · ${t().fee} ₹${r.fee}<br>${t().net}:<span class="net"> ₹${r.net.toLocaleString("en-IN")}</span><br><button class="btn" data-pick="${i}">${t().choose}</button></div>`});
+const d=msg("",h,meta("demo mandi table","medium"));d._r=rows;d._c=cr;
+d.querySelectorAll("[data-pick]").forEach(bt=>bt.onclick=()=>{const r=rows[+bt.dataset.pick];user(r.b.n[L]);const e=msg("",t().chosen(r.b.n[L],r.net.toLocaleString("en-IN"))+`<br><button class="btn">${t().conf2}</button>`);say(t().chosen(r.b.n[L],r.net));
+e.querySelector("button").onclick=ev=>{led.push({t:"s",a:r.net,i:cr.n[L]+" → "+r.b.n[L],d:Date.now()});save();ev.target.remove();bot(t().saved+" "+t().follow)}})}
+function dis(){const d=msg("",t().dis+`<br><button class="btn alt">${t().ask_exp}</button>`,meta("demo advisory rules","low · "+t().disM));say(t().dis);d.querySelector("button").onclick=()=>msg("",t().exp)}
+function jobs(){const h=document.createElement("div");h.innerHTML=t().skillQ+"<br>";const sel=new Set();
+const out=document.createElement("div");
+for(const k in t().skills){const b=document.createElement("button");b.className="chip";b.setAttribute("aria-pressed","false");b.textContent=t().skills[k];b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute("aria-pressed",sel.has(k));out.innerHTML="";sel.forEach(s=>{out.innerHTML+=`<div class="opt"><b>${t().skills[s]}</b>`+JOBS[s].map(j=>`${j[0]} · <em>${j[1]?t().verified:t().unver}</em>`).join("<br>")+`<br><small>${t().learnL}: ${LESSON[s]}</small></div>`})};h.appendChild(b)}
+h.appendChild(out);const d=msg("","",meta("demo listings","medium"));d.insertBefore(h,d.firstChild);say(t().skillQ)}
+function ledger(x){const a=+(x.match(/(\d+)\s*(?:rupees|rs|₹|रुपये|रुपए)/i)||x.match(/(?:₹|rs\.?)\s*(\d+)/i)||x.match(/(\d+)(?!.*\d)/)||[0,0])[1];
+const sale=/sold|बेचा/i.test(x);const item=(x.match(/(?:kg|किलो)\s*([\p{L}]+)/iu)||[])[1]||"";led.push({t:sale?"s":"e",a,i:item,d:Date.now()});save();bot(t().led(sale?t().sale:t().exp2,a,item),meta("your words","high"))}
+function renderK(){const s=led.filter(e=>e.t==="s").reduce((a,e)=>a+e.a,0),x=led.filter(e=>e.t==="e").reduce((a,e)=>a+e.a,0);
+$("#v-khata").innerHTML=`<div class="tot"><div>${t().inc}<b>₹${s}</b></div><div>${t().spent}<b>₹${x}</b></div><div>${t().prof}<b>₹${s-x}</b></div></div>`+(led.length?`<div class="scroll"><table>`+led.slice().reverse().map(e=>`<tr><td>${new Date(e.d).toLocaleDateString()}</td><td>${e.t==="s"?t().sale:t().exp2}</td><td>${e.i||""}</td><td>₹${e.a}</td></tr>`).join("")+`</table></div><button class="btn alt" id="clr">${t().clear}</button>`:`<p>${t().empty}</p>`);
+const c=$("#clr");if(c)c.onclick=()=>{led=[];save();renderK()}}
+function renderT(){$("#v-trust").innerHTML=`<ul class="trust">`+t().how.map(h=>`<li>${h}</li>`).join("")+`</ul>`}
+function ui(){document.documentElement.lang=L;$("#tag").textContent=t().tag;$("#t-ask").textContent=t().ask;$("#t-khata").textContent=t().khata;$("#t-trust").textContent=t().trust;$("#inp").placeholder=t().ph;$("#send").textContent=t().send;
+$("#quick").innerHTML="";t().q.forEach(q=>{const b=document.createElement("button");b.className="chip";b.textContent=q;b.onclick=()=>handle(q);$("#quick").appendChild(b)});renderK();renderT()}
+function tab(n){["ask","khata","trust"].forEach(k=>{$("#v-"+k).hidden=k!==n;$("#t-"+k).setAttribute("aria-selected",k===n)});$("#dock").hidden=n!=="ask";if(n==="khata")renderK()}
+["ask","khata","trust"].forEach(k=>$("#t-"+k).onclick=()=>tab(k));
+function setL(l){L=l;$("#en").setAttribute("aria-pressed",l==="en");$("#hi").setAttribute("aria-pressed",l==="hi");ui()}
+$("#en").onclick=()=>setL("en");$("#hi").onclick=()=>setL("hi");
+$("#send").onclick=()=>{handle($("#inp").value);$("#inp").value=""};$("#inp").onkeydown=e=>{if(e.key==="Enter")$("#send").click()};
+let rec;$("#mic").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){msg("",t().noMic);return}
+if(rec){rec.stop();return}rec=new SR();rec.lang=L==="hi"?"hi-IN":"en-IN";rec.onstart=()=>{$("#mic").classList.add("on");$("#inp").placeholder=t().listen};
+rec.onresult=e=>{const x=e.results[0][0].transcript;$("#inp").value=x;handle(x);$("#inp").value=""};
+rec.onerror=()=>msg("",t().noMic);rec.onend=()=>{rec=null;$("#mic").classList.remove("on");$("#inp").placeholder=t().ph};rec.start()};
+ui();msg("",t().hello);
+</script>
+</body>
+</html>
